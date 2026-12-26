@@ -136,11 +136,11 @@ extern "C" __declspec(dllexport) BOOL wglSwapBuffers(HDC dc) {
 	return r;
 }
 STUB(BOOL,   wglSwapLayerBuffers,      (HDC a, UINT b),                                    (a, b))
-
-STUB(BOOL,   wglUseFontBitmapsA,       (HDC a, DWORD b, DWORD c, DWORD d),                 (a, b, c, d))
-STUB(BOOL,   wglUseFontBitmapsW,       (HDC a, DWORD b, DWORD c, DWORD d),                 (a, b, c, d))
-
-
+]extern "C" __declspec(dllexport) DWORD WINAPI wglSwapMultipleBuffers(UINT a, const WGLSWAP* b) { return 0; }
+STUB(BOOL, wglUseFontBitmapsA, (HDC a, DWORD b, DWORD c, DWORD d), (a, b, c, d))
+STUB(BOOL, wglUseFontBitmapsW, (HDC a, DWORD b, DWORD c, DWORD d), (a, b, c, d))
+extern "C" __declspec(dllexport) BOOL WINAPI wglUseFontOutlinesA(HDC a, DWORD b, DWORD c, DWORD d, FLOAT e, FLOAT f, int g, LPGLYPHMETRICSFLOAT h) { return FALSE; }
+extern "C" __declspec(dllexport) BOOL WINAPI wglUseFontOutlinesW(HDC a, DWORD b, DWORD c, DWORD d, FLOAT e, FLOAT f, int g, LPGLYPHMETRICSFLOAT h) { return FALSE; }
 
 // glmf (undocumented, treat as blind passthrough — never called by games anyway)
 STUB_VOID(GlmfBeginGlsBlock, (void* a), (a))
