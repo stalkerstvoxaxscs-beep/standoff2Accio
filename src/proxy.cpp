@@ -136,11 +136,11 @@ extern "C" __declspec(dllexport) BOOL wglSwapBuffers(HDC dc) {
 	return r;
 }
 STUB(BOOL,   wglSwapLayerBuffers,      (HDC a, UINT b),                                    (a, b))
-STUB(DWORD,  wglSwapMultipleBuffers,   (UINT a, const void* b),                            (a, b))
+
 STUB(BOOL,   wglUseFontBitmapsA,       (HDC a, DWORD b, DWORD c, DWORD d),                 (a, b, c, d))
 STUB(BOOL,   wglUseFontBitmapsW,       (HDC a, DWORD b, DWORD c, DWORD d),                 (a, b, c, d))
-STUB(BOOL,   wglUseFontOutlinesA,      (HDC a, DWORD b, DWORD c, DWORD d, float e, float f, int g, void* h), (a,b,c,d,e,f,g,h))
-STUB(BOOL,   wglUseFontOutlinesW,      (HDC a, DWORD b, DWORD c, DWORD d, float e, float f, int g, void* h), (a,b,c,d,e,f,g,h))
+
+
 
 // glmf (undocumented, treat as blind passthrough — never called by games anyway)
 STUB_VOID(GlmfBeginGlsBlock, (void* a), (a))
