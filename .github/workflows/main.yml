@@ -1,0 +1,29 @@
+name: Build DLL
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Fetch ImGui if missing
+        shell: pwsh
+        run: |
+          if (!(Test-Path "vendor/imgui/imgui.h")) {
+            if (Test-Path "vendor/imgui") {
+              Remove-Item "vendor/imgui" -Recurse -Force
+            }
+            git clone --depth 1 https://github.com/ocornut/imgui.git vendor/imgui
+          }
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Build
+        run: msbuild Standoff2Cheat.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: opengl32-dll
+          path: |
+            **/opengl32.dll
+            x64/Release/**
